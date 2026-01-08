@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hitung Gaji Karyawan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="content">
+
+<h2 align="center">PROGRAM HITUNG GAJI KARYAWAN</h2>
+
+<table align="center" border="1" cellpadding="8" cellspacing="0" width="50%">
+    <tr>
+        <th colspan="2">DATA INPUT</th>
+    </tr>
+    <tr>
+        <td>Gaji Pokok</td>
+        <td>
+            <input type="number" id="gapok" style="width: 90%;">
+        </td>
+    </tr>
+    <tr>
+        <td>Jumlah Jam Lembur</td>
+        <td>
+            <input type="number" id="lembur" style="width: 90%;">
+        </td>
+    </tr>
+</table>
+
+<br>
+
+<div align="center">
+    <button onclick="hitungGaji()">Hitung Gaji</button>
+</div>
+
+<br><br>
+
+<table align="center" border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th colspan="3">HASIL PERHITUNGAN</th>
+    </tr>
+    <tr>
+        <td>Gaji Pokok</td>
+        <td>:</td>
+        <td id="hgaji"></td>
+    </tr>
+    <tr>
+        <td>Total Gaji Lembur</td>
+        <td>:</td>
+        <td id="hlembur"></td>
+    </tr>
+    <tr>
+        <td>Gaji Kotor</td>
+        <td>:</td>
+        <td id="hkotor"></td>
+    </tr>
+    <tr>
+        <td>Pajak Penghasilan</td>
+        <td>:</td>
+        <td id="hpajak"></td>
+    </tr>
+    <tr>
+        <td><b>Gaji Bersih</b></td>
+        <td>:</td>
+        <td id="hbersih"></td>
+    </tr>
+</table>
+
+<script>
+function hitungGaji() {
+    var gapok = parseInt(document.getElementById("gapok").value);
+    var lembur = parseInt(document.getElementById("lembur").value);
+
+    var gajiLembur = lembur * 20000;
+    var gajiKotor = gapok + gajiLembur;
+
+    var pajak;
+    if (gajiKotor < 5000000) {
+        pajak = 0.05 * gajiKotor;
+    } else if (gajiKotor <= 10000000) {
+        pajak = 0.10 * gajiKotor;
+    } else {
+        pajak = 0.15 * gajiKotor;
+    }
+
+    var gajiBersih = gajiKotor - pajak;
+
+    document.getElementById("hgaji").innerHTML = "Rp " + gapok;
+    document.getElementById("hlembur").innerHTML = "Rp " + gajiLembur;
+    document.getElementById("hkotor").innerHTML = "Rp " + gajiKotor;
+    document.getElementById("hpajak").innerHTML = "Rp " + pajak;
+    document.getElementById("hbersih").innerHTML = "<b>Rp " + gajiBersih + "</b>";
+}
+</script>
+
+</body>
+</html>
